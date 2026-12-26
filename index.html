@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iftzy | Portfolio</title>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --red: #ff3939;
+            --dark: #050505;
+            --gray: #999;
+        }
+
+        body {
+            background: var(--dark);
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 90%;
+            margin: 15px auto;
+            padding: 20px 5%;
+            background: #111;
+            border-radius: 18px;
+            border: 1px solid #222;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--red);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .navbar nav {
+            display: flex;
+            gap: 27px;
+        }
+
+        .navbar nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 11px;
+            transition: .3s;
+        }
+
+        .navbar nav a:hover {
+            color: var(--red);
+        }
+
+        /* HOME */
+        .home {
+            min-height: 85vh;
+            padding: 70px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+
+        .home-content {
+            max-width: 550px;
+        }
+
+        .home-content h4 {
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .home-content h1 {
+            color: var(--red);
+            font-size: clamp(30px, 4vw, 45px);
+            margin-bottom: 17px;
+        }
+
+        .description {
+            color: #aaa;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* STATISTICS */
+        .stats {
+            display: flex;
+            gap: 12px;
+            margin-top: 27px;
+        }
+
+        .stat-box {
+            background: #111;
+            border: 1px solid #252525;
+            padding: 18px 15px;
+            border-radius: 12px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .stat-box h2 {
+            color: var(--red);
+            font-size: 25px;
+        }
+
+        .stat-box p {
+            color: #aaa;
+            font-size: 10px;
+            margin-top: 7px;
+        }
+
+        /* BUTTON */
+        .buttons {
+            display: flex;
+            margin-top: 27px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 13px;
+            background: var(--red);
+            color: white;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #d41414;
+            transform: translateY(-3px);
+        }
+
+        /* SOCIAL */
+        .social {
+            display: flex;
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .social a {
+            color: #999;
+            text-decoration: none;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .social a:hover {
+            color: var(--red);
+        }
+
+        /* PROFILE IMAGE */
+        .home-image {
+            position: relative;
+            margin-right: 5%;
+        }
+
+        .home-image img {
+            width: 290px;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 2px solid #361313;
+            box-shadow: 0 0 35px #4a1010;
+        }
+
+        .tag,
+        .clean-tag {
+            position: absolute;
+            background: #252020;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 11px;
+            box-shadow: 0 0 15px #350d0d;
+        }
+
+        .tag {
+            top: 30px;
+            left: -45px;
+        }
+
+        .clean-tag {
+            bottom: 35px;
+            left: -30px;
+            color: #ff7777;
+        }
+
+        /* ALL SECTIONS */
+        .section {
+            min-height: 75vh;
+            padding: 100px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title span {
+            color: var(--red);
+            font-size: 11px;
+            letter-spacing: 4px;
+        }
+
+        .section-title h1 {
+            font-size: 38px;
+            margin-top: 12px;
+        }
+
+        .section-title b {
+            color: var(--red);
+        }
+
+        /* ABOUT */
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+        }
+
+        .about-image img {
+            width: 250px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 2px solid #351111;
+        }
+
+        .about-text {
+            max-width: 500px;
+        }
+
+        .about-text h2 {
+            color: var(--red);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #aaa;
+            line-height: 1.9;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        /* ACHIEVEMENT */
+        .achievement-card {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            max-width: 800px;
+            width: 100%;
+            margin: auto;
+            background: #111;
+            padding: 25px;
+            border: 1px solid #292020;
+            border-radius: 18px;
+        }
+
+        .achievement-card img {
+            width: 250px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .achievement-text span {
+            color: var(--red);
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .achievement-text h2 {
+            margin: 15px 0;
+        }
+
+        .achievement-text p {
+            color: #999;
+            line-height: 1.8;
+            font-size: 13px;
+        }
+
+        /* SKILLS */
+        .skill-container {
+            max-width: 650px;
+            width: 100%;
+            margin: auto;
+        }
+
+        .skill-box {
+            margin-bottom: 30px;
+        }
+
+        .skill-box h3 {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .progress {
+            width: 100%;
+            height: 8px;
+            background: #222;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress div {
+            height: 100%;
+            background: var(--red);
+            border-radius: 20px;
+        }
+
+        .bottom-social {
+            justify-content: center;
+            margin-top: 45px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #101010;
+            border-top: 1px solid #252020;
+            padding: 35px 10%;
+            text-align: center;
+        }
+
+        footer h2 {
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        footer h2 span {
+            color: white;
+        }
+
+        footer p {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        footer a {
+            color: var(--red);
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE HP */
+        @media (max-width: 768px) {
+
+            .navbar {
+                width: 94%;
+                padding: 17px 12px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .navbar nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .navbar nav a {
+                font-size: 10px;
+            }
+
+            .home {
+                min-height: auto;
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 55px 7%;
+                gap: 40px;
+            }
+
+            .home-content {
+                width: 100%;
+            }
+
+            .home-content h1 {
+                font-size: 30px;
+            }
+
+            .home-image {
+                margin: 0;
+            }
+
+            .home-image img {
+                width: 220px;
+                height: 290px;
+            }
+
+            .tag {
+                left: -20px;
+            }
+
+            .clean-tag {
+                left: -15px;
+            }
+
+            .stats {
+                gap: 7px;
+            }
+
+            .stat-box {
+                padding: 14px 5px;
+            }
+
+            .stat-box h2 {
+                font-size: 20px;
+            }
+
+            .stat-box p {
+                font-size: 9px;
+            }
+
+            .buttons,
+            .social {
+                justify-content: center;
+            }
+
+            .section {
+                padding: 80px 7%;
+                min-height: auto;
+            }
+
+            .section-title h1 {
+                font-size: 29px;
+            }
+
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-image img {
+                width: 210px;
+                height: 250px;
+            }
+
+            .achievement-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 18px;
+            }
+
+            .achievement-card img {
+                width: 100%;
+                height: 220px;
+            }
+
+            .skill-container {
+                width: 100%;
+            }
+
+            footer {
+                padding: 30px 10px;
+            }
+        }
+
+        /* SMALL PHONE */
+        @media (max-width: 380px) {
+
+            .home-content h1 {
+                font-size: 26px;
+            }
+
+            .stats {
+                gap: 5px;
+            }
+
+            .stat-box h2 {
+                font-size: 17px;
+            }
+
+            .navbar nav {
+                gap: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#home" class="logo">iftzt<span>.</span></a>
+
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#about">ABOUT</a>
+            <a href="#achievement">ACHIEVEMENT</a>
+        
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <section class="home" id="home">
+
+        <div class="home-content">
+
+            <h4>Welcome</h4>
+
+            <h1>Hello Everyone! I'm iftzy</h1>
+
+            <p class="description">
+                halo nama aink iif, saya berasal dari sunda kota kuda
+              alis kota kuningan , pencapaian saya imoo ,
+                semua orang pernah muda 
+              tapi gak semua orang pernah imo.
+            </p>
+
+            
+
+        </div>
+
+      
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+
+        <div class="section-title">
+            <span>01</span>
+            <h1>ABOUT <b>ME</b></h1>
+        </div>
+
+        <div class="about-content">
+
+            <div class="about-image">
+                <img src="https://user85311.na.imgto.link/public/20261225/47256da7906f92dd5121fcfc-15378.avif" alt="About Me">
+            </div>
+
+            <div class="about-text">
+
+                <h2>Who Am I?</h2>
+
+                <p>
+                    Halo! Nama saya iftzy. Saya adalah seseorang
+                    yang memiliki semangat untuk terus belajar,
+                    mencoba hal baru, dan mengembangkan kemampuan.
+                </p>
+
+              
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ACHIEVEMENT -->
+    <section class="section" id="achievement">
+
+        <div class="section-title">
+            <span>02 </span>
+            <h1>MY <b>ACHIEVEMENT</b></h1>
+        </div>
+
+        <div class="achievement-card">
+
+            <img src="https://user85311.na.imgto.link/public/20261225/ed2f960211f1a868f97f8200-8839.avif" alt="My Achievement">
+
+            <div class="achievement-text">
+
+                <span>MY BEST MOMENT</span>
+
+                <h2>My Achievement</h2>
+
+                <p>
+                    Ini adalah salah satu pencapaian terbaik saya.
+                    Sebuah pengalaman berharga yang membuat saya
+                    terus berkembang dan berusaha menjadi lebih baik.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SKILL -->
+    <section class="section" id="skill">
+
+        
+
+        
+
+        <div class="social bottom-social">
+            <a href="https://instagram.com/iftzy15" target="_blank">
+                Instagram ↗
+            </a>
+
+            <a href="https://tiktok.com/@iiftzy2" target="_blank">
+                TikTok ↗
+            </a>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>iftzy<span>.</span></h2>
+        <p>© 2026 iftzy. All Rights Reserved.</p>
+        <a href="#home">Back to top ↑</a>
+    </footer>
+
+</body>
+</html>
